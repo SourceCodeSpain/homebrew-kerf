@@ -1,0 +1,59 @@
+name: Update and test
+
+# Every few hours, and on demand: point the formula at Kerf's latest release,
+# then install it with Homebrew on macOS and Linux and run its test.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit a new version
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "kerf $(grep -m1 'version "' Formula/kerf.rb | cut -d'"' -f2)"
+          git push
+
+  test:
+    needs: update
+    if: ${{ !cancelled() && needs.update.result != 'failure' }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+      - name: Homebrew
+        if: runner.os == 'Linux'
+        run: |
+          [ -x /home/linuxbrew/.linuxbrew/bin/brew ] || NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - run: brew tap sourcecodespain/kerf "$GITHUB_WORKSPACE"
+      - run: brew install sourcecodespain/kerf/kerf
+      - run: brew test sourcecodespain/kerf/kerf
+      - run: kerf --version
