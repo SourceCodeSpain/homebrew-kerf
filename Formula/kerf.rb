@@ -2,28 +2,28 @@
 class Kerf < Formula
   desc "CSS framework that checks your design system and accessibility as you build"
   homepage "https://kerfcss.dev"
-  version "0.14.0"
+  version "0.15.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/SourceCodeSpain/kerf/releases/download/v0.14.0/kerf-darwin-arm64.tar.gz"
-      sha256 "db662ca805e4a82c76956b3db1d9e46113fe71cb937eeb1db14432b80f6cdd7c"
+      url "https://github.com/SourceCodeSpain/kerf/releases/download/v0.15.0/kerf-darwin-arm64.tar.gz"
+      sha256 "946f5808ede082db4b1087b487601e510f2d966fe8a0d1767acdd667acbffead"
     end
     on_intel do
-      url "https://github.com/SourceCodeSpain/kerf/releases/download/v0.14.0/kerf-darwin-x64.tar.gz"
-      sha256 "cedd4d97edb39262f33ee48f62ee481e6691410209766f6f8ca0ba74fb0158fd"
+      url "https://github.com/SourceCodeSpain/kerf/releases/download/v0.15.0/kerf-darwin-x64.tar.gz"
+      sha256 "c0f2ec9c6d8975dec227f289b9bbf34e452db279e29175cb64cae6106ca1818d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/SourceCodeSpain/kerf/releases/download/v0.14.0/kerf-linux-arm64.tar.gz"
-      sha256 "26b0e3566352f2110f3b5af97907188255fe55226373fb89c8a95e7b812e0fbf"
+      url "https://github.com/SourceCodeSpain/kerf/releases/download/v0.15.0/kerf-linux-arm64.tar.gz"
+      sha256 "240867170a8e1b7c6a38ba64dc61377392f30aea0bc6b95215b12802b6163abd"
     end
     on_intel do
-      url "https://github.com/SourceCodeSpain/kerf/releases/download/v0.14.0/kerf-linux-x64.tar.gz"
-      sha256 "4228a3f54b4cba7d2bda978d016a1cd389d078b369a474b4da33fc2ce89f3594"
+      url "https://github.com/SourceCodeSpain/kerf/releases/download/v0.15.0/kerf-linux-x64.tar.gz"
+      sha256 "85c1720f25ca19ada4a09f55c7e7156c30c2256951e7a0146568ba80811c1395"
     end
   end
 
